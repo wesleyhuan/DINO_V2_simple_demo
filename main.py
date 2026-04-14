@@ -1,9 +1,6 @@
 import torch
 import torchvision.transforms as T
 from PIL import Image
-import requests
-from io import BytesIO
-import matplotlib.pyplot as plt
 from sample_image import prepare_sample_image
 import os
 
@@ -33,10 +30,11 @@ transform = T.Compose([
 sample_image_dir = "./sample_data"
 image_name = "dog.jpg"
 
-if image_name not in os.listdir(sample_image_dir):
+image_path = os.path.join(sample_image_dir, image_name)
+if not os.path.exists(image_path):
     print("下載範例圖像...")
     prepare_sample_image()  # 從 sample_image.py 下載並顯示範例圖像
-img = Image.open(sample_image_dir + "/" + image_name).convert("RGB")
+img = Image.open(image_path).convert("RGB")
 
 # 轉換圖片並增加batch維度 (1, 3, 224, 224)
 input_tensor = transform(img).unsqueeze(0).to(device)

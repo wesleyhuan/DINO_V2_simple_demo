@@ -11,6 +11,6 @@ def prepare_sample_image():
     url = "https://raw.githubusercontent.com/pytorch/hub/master/images/dog.jpg"
     download_url(url, "./sample_data", "dog.jpg")
 
-    # 載入並顯示圖像
+    # 驗證圖像可以正常載入
     img = Image.open("./sample_data/dog.jpg").convert("RGB")
-    img.show()
+    print(f"範例圖像大小: {img.size}")
